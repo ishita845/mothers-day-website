@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💝 For You, Mom</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #141414;
+    --bg3: #1f1f1f;
+    --text: #ffffff;
+    --text2: #b3b3b3;
+    --accent: #e50914;
+    --accent2: #f5c518;
+    --pink: #ff6b9d;
+    --rose: #ff4d7e;
+    --gold: #ffd700;
+    --card-bg: #1a1a1a;
+    --border: rgba(255,255,255,0.1);
+    --shadow: rgba(0,0,0,0.8);
+    --hero-overlay: linear-gradient(to right, rgba(0,0,0,0.9) 40%, transparent);
+    --letter-bg: #1a1208;
+    --letter-text: #f5e6c8;
+    --mode-icon: '🌙';
+  }
+
+  [data-theme="light"] {
+    --bg: #f5f0eb;
+    --bg2: #ede7e0;
+    --bg3: #e0d8cf;
+    --text: #1a1a1a;
+    --text2: #5a5a5a;
+    --accent: #e50914;
+    --accent2: #d4a017;
+    --pink: #d4316e;
+    --rose: #c0245a;
+    --gold: #b8860b;
+    --card-bg: #fff8f0;
+    --border: rgba(0,0,0,0.12);
+    --shadow: rgba(0,0,0,0.15);
+    --hero-overlay: linear-gradient(to right, rgba(245,240,235,0.95) 40%, transparent);
+    --letter-bg: #fdf6e3;
+    --letter-text: #3d2b1f;
+    --mode-icon: '☀️';
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+    transition: background 0.4s, color 0.4s;
+  }
+
+  /* ====== NETFLIX INTRO SCREEN ====== */
+  #intro-screen {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  #intro-screen.fade-out {
+    animation: fadeOutIntro 1s forwards;
+  }
+
+  @keyframes fadeOutIntro {
+    to { opacity: 0; pointer-events: none; }
+  }
+
+  .netflix-logo-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .netflix-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 180px;
+    font-weight: 900;
+    color: #e50914;
+    letter-spacing: -8px;
+    opacity: 0;
+    transform: scale(0.3);
+    animation: nflixReveal 1.2s cubic-bezier(0.17,0.67,0.35,1.2) 0.3s forwards;
+    text-shadow: 0 0 80px rgba(229,9,20,0.8);
+    line-height: 1;
+  }
+
+  @keyframes nflixReveal {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .netflix-tagline {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: var(--pink, #ff6b9d);
+    opacity: 0;
+    margin-top: 16px;
+    animation: fadeUp 0.8s ease 1.8s forwards;
+    letter-spacing: 2px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro-bar {
+    width: 0;
+    height: 3px;
+    background: var(--rose, #e50914);
+    margin-top: 32px;
+    animation: barGrow 2s ease 0.5s forwards;
+  }
+
+  @keyframes barGrow {
+    to { width: 300px; }
+  }
+
+  /* ====== NAVBAR ====== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, var(--shadow) 0%, transparent 100%);
+    transition: background 0.3s;
+  }
+
+  nav.scrolled {
+    background: var(--bg2);
+    box-shadow: 0 2px 20px var(--shadow);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: #e50914;
+    letter-spacing: -2px;
+    text-shadow: 0 0 20px rgba(229,9,20,0.5);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .theme-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+
+  .theme-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.1);
+  }
+
+  .music-btn {
+    background: transparent;
+    border: 2px solid var(--pink);
+    color: var(--pink);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+
+  .music-btn:hover {
+    background: var(--pink);
+    color: white;
+  }
+
+  /* ====== HERO ====== */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, #3d0a1a 0%, #0a0005 60%);
+    transition: background 0.4s;
+  }
+
+  [data-theme="light"] .hero-bg {
+    background: radial-gradient(ellipse at 60% 50%, #ffd6e7 0%, #f5e6d3 60%);
+  }
+
+  .hero-flowers {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .flower {
+    position: absolute;
+    font-size: 40px;
+    animation: floatFlower linear infinite;
+    opacity: 0.15;
+  }
+
+  [data-theme="light"] .flower { opacity: 0.3; }
+
+  @keyframes floatFlower {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-overlay);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 120px 48px 60px;
+    max-width: 650px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 3.5s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(56px, 7vw, 96px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 3.7s forwards;
+  }
+
+  .hero-title span { color: var(--pink); }
+
+  .hero-subtitle {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text2);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 3.9s forwards;
+  }
+
+  .hero-made-with-love {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 4.1s forwards;
+  }
+
+  /* ===== HERO PROFILE PHOTO ===== */
+  .hero-photo-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 3px solid var(--pink);
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255,107,157,0.5);
+    flex-shrink: 0;
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    position: relative;
+  }
+
+  .hero-photo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Placeholder shown when no img src */
+  .hero-photo-circle .placeholder-icon {
+    font-size: 30px;
+  }
+
+  .made-with-love-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: var(--text2);
+  }
+
+  .made-with-love-text strong {
+    color: var(--pink);
+    display: block;
+    font-size: 28px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 4.3s forwards;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover { background: #ff0f1f; transform: scale(1.04); }
+
+  .btn-outline {
+    background: rgba(255,255,255,0.15);
+    color: var(--text);
+    border: 2px solid rgba(255,255,255,0.4);
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+  }
+
+  [data-theme="light"] .btn-outline {
+    background: rgba(0,0,0,0.08);
+    border-color: rgba(0,0,0,0.3);
+  }
+
+  .btn-outline:hover { background: rgba(255,255,255,0.25); }
+
+  .hero-right {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    animation: fadeIn 1.5s ease 4s forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .hero-right-visual {
+    font-size: 200px;
+    filter: drop-shadow(0 0 60px rgba(255,107,157,0.4));
+    animation: floatBounce 4s ease-in-out infinite;
+  }
+
+  @keyframes floatBounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* ====== SECTIONS ====== */
+  .section {
+    padding: 60px 48px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .section-title .accent { color: var(--pink); }
+
+  .section-subtitle {
+    font-size: 15px;
+    color: var(--text2);
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(to right, var(--pink), var(--rose));
+    border-radius: 2px;
+    margin: 12px 0;
+  }
+
+  /* ====== PHOTO ALBUM ROW (Netflix style) ====== */
+  .album-row-wrap {
+    position: relative;
+    margin: 0 -48px;
+    padding: 0 48px;
+  }
+
+  .album-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 16px 0 24px;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+
+  .album-row::-webkit-scrollbar { display: none; }
+
+  .album-scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.7);
+    border: none;
+    color: white;
+    width: 50px;
+    height: 80px;
+    cursor: pointer;
+    font-size: 24px;
+    z-index: 10;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  [data-theme="light"] .album-scroll-btn {
+    background: rgba(255,255,255,0.9);
+    color: #333;
+  }
+
+  .album-scroll-btn:hover { background: rgba(0,0,0,0.9); }
+  .album-scroll-btn.left { left: 0; border-radius: 0 6px 6px 0; }
+  .album-scroll-btn.right { right: 0; border-radius: 6px 0 0 6px; }
+
+  /* ====== PHOTO CARDS ====== */
+  .photo-card {
+    flex-shrink: 0;
+    width: 220px;
+    height: 165px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+  }
+
+  .photo-card:hover {
+    transform: scale(1.08) translateY(-8px);
+    z-index: 10;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+  }
+
+  [data-theme="light"] .photo-card:hover {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+
+  .photo-card:hover img { transform: scale(1.05); }
+
+  .photo-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  .photo-card:hover .photo-card-overlay { opacity: 1; }
+
+  .photo-card-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 16px;
+    color: white;
+  }
+
+  /* Photo placeholder */
+  .photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--card-bg);
+    color: var(--text2);
+    font-size: 13px;
+    text-align: center;
+    padding: 12px;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+  }
+
+  .photo-placeholder .ph-icon { font-size: 36px; opacity: 0.5; }
+  .photo-placeholder .ph-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.6;
+  }
+
+  /* ====== HANDWRITTEN LETTER ====== */
+  #letter {
+    background: var(--bg2);
+    padding: 80px 0;
+  }
+
+  .letter-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  .letter-paper {
+    background: var(--letter-bg);
+    border-radius: 4px;
+    padding: 60px 70px;
+    position: relative;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.05);
+    border-left: 6px solid var(--accent2);
+  }
+
+  [data-theme="light"] .letter-paper {
+    box-shadow: 0 4px 30px rgba(0,0,0,0.15), inset 0 0 0 1px rgba(0,0,0,0.05);
+  }
+
+  .letter-lines {
+    position: absolute;
+    inset: 60px 70px;
+    pointer-events: none;
+  }
+
+  .letter-line {
+    border-bottom: 1px solid rgba(127,107,57,0.2);
+    height: 42px;
+  }
+
+  .letter-date {
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    color: var(--text2);
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .letter-body {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(20px, 2.5vw, 26px);
+    line-height: 1.9;
+    color: var(--letter-text);
+    position: relative;
+    z-index: 1;
+  }
+
+  .letter-body .highlight {
+    color: var(--rose);
+    font-size: 1.1em;
+  }
+
+  .letter-sign {
+    margin-top: 40px;
+    text-align: right;
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: var(--pink);
+  }
+
+  .letter-stamp {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 48px;
+    transform: rotate(8deg);
+    opacity: 0.8;
+  }
+
+  /* ====== CAKE & CANDLES ====== */
+  #cake {
+    padding: 80px 0;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .cake-area {
+    position: relative;
+    display: inline-block;
+    margin: 40px auto;
+  }
+
+  .cake-svg-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Candle Row */
+  .candles-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 3;
+  }
+
+  .candle-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .candle-flame {
+    width: 18px;
+    height: 28px;
+    position: relative;
+    margin-bottom: 2px;
+    transition: opacity 0.3s;
+  }
+
+  .candle-flame.blown { opacity: 0; }
+
+  .flame-inner {
+    width: 10px;
+    height: 20px;
+    background: radial-gradient(ellipse at 50% 80%, #fff 0%, #ffe066 40%, #ff9500 80%);
+    border-radius: 50% 50% 40% 40%;
+    margin: 0 auto;
+    animation: flameFlicker 0.8s ease-in-out infinite alternate;
+    box-shadow: 0 0 8px 4px rgba(255,200,0,0.4);
+  }
+
+  @keyframes flameFlicker {
+    0% { transform: scaleX(1) scaleY(1) rotate(-2deg); }
+    50% { transform: scaleX(0.9) scaleY(1.05) rotate(2deg); }
+    100% { transform: scaleX(1.1) scaleY(0.95) rotate(-1deg); }
+  }
+
+  .candle-body {
+    width: 16px;
+    height: 60px;
+    border-radius: 3px 3px 2px 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .candle-drip {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 12px;
+    border-radius: 50% 50% 60% 60%;
+    opacity: 0.7;
+  }
+
+  /* Cake tiers */
+  .cake-body {
+    position: relative;
+    z-index: 2;
+  }
+
+  .cake-tier {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cake-tier-top {
+    width: 220px;
+    height: 70px;
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(135deg, #e91e8c, #ff6b9d, #ff8fab);
+    position: relative;
+    box-shadow: 0 4px 20px rgba(233,30,140,0.4);
+  }
+
+  [data-theme="light"] .cake-tier-top { box-shadow: 0 4px 15px rgba(233,30,140,0.3); }
+
+  .cake-tier-mid {
+    width: 280px;
+    height: 80px;
+    background: linear-gradient(135deg, #c2185b, #e91e8c, #f48fb1);
+    box-shadow: 0 4px 20px rgba(194,24,91,0.4);
+    position: relative;
+  }
+
+  .cake-tier-bot {
+    width: 340px;
+    height: 90px;
+    border-radius: 0 0 16px 16px;
+    background: linear-gradient(135deg, #880e4f, #c2185b, #e91e8c);
+    box-shadow: 0 6px 30px rgba(136,14,79,0.5);
+    position: relative;
+  }
+
+  .cake-decoration {
+    position: absolute;
+    bottom: 8px;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .cake-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.6);
+  }
+
+  .cake-frosting {
+    position: absolute;
+    top: -6px;
+    left: 0; right: 0;
+    height: 14px;
+    display: flex;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .frost-drip {
+    flex: 1;
+    height: 14px;
+    border-radius: 0 0 50% 50%;
+    background: rgba(255,255,255,0.9);
+  }
+
+  .cake-plate {
+    width: 380px;
+    height: 20px;
+    background: var(--bg3);
+    border-radius: 0 0 50% 50%;
+    margin: 0 auto;
+    box-shadow: 0 6px 20px var(--shadow);
+  }
+
+  .cake-msg {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  }
+
+  .blow-btn {
+    margin-top: 32px;
+    background: linear-gradient(135deg, var(--pink), var(--rose));
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    border-radius: 40px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Dancing Script', cursive;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 25px rgba(255,107,157,0.4);
+  }
+
+  .blow-btn:hover { transform: scale(1.05); box-shadow: 0 12px 35px rgba(255,107,157,0.5); }
+
+  .wish-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: var(--pink);
+    margin-top: 24px;
+    min-height: 40px;
+    transition: all 0.4s;
+  }
+
+  /* Confetti */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1000;
+    border-radius: 2px;
+    animation: confettiFall 3s ease-in forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+  }
+
+  /* ====== MEMORIES GRID ====== */
+  .memories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .memory-card {
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    aspect-ratio: 4/3;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .memory-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 5;
+  }
+
+  [data-theme="light"] .memory-card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  }
+
+  .memory-card img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ====== LIGHTBOX ====== */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #lightbox.open { display: flex; }
+
+  #lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 8px;
+    object-fit: contain;
+    box-shadow: 0 0 80px rgba(255,107,157,0.3);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 36px;
+    color: white;
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: transform 0.2s;
+  }
+
+  .lightbox-close:hover { transform: scale(1.2) rotate(90deg); }
+
+  /* ====== STATS ROW ====== */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+    padding: 60px 48px;
+    background: var(--bg2);
+  }
+
+  .stat-card {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--pink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    color: var(--text2);
+  }
+
+  /* ====== FOOTER ====== */
+  footer {
+    background: #000;
+    padding: 40px 48px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  [data-theme="light"] footer { background: var(--bg3); }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #e50914;
+    margin-bottom: 16px;
+  }
+
+  .footer-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: var(--text2);
+    margin-bottom: 8px;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--text2);
+    opacity: 0.6;
+    margin-top: 16px;
+  }
+
+  /* Floating hearts */
+  .floating-hearts {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .float-heart {
+    font-size: 24px;
+    animation: floatHeart 3s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes floatHeart {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-120px) scale(0.6); }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+    .hero-content { padding: 100px 20px 40px; }
+    .section { padding: 40px 20px; }
+    .letter-paper { padding: 40px 30px; }
+    .stats-row { padding: 40px 20px; }
+    .hero-right { display: none; }
+    .album-row-wrap { margin: 0 -20px; padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========= INTRO SCREEN ========= -->
+<div id="intro-screen">
+  <div class="netflix-logo-wrap">
+    <div class="netflix-n">M</div>
+  </div>
+  <div class="netflix-tagline">A Mother's Day Special</div>
+  <div class="intro-bar"></div>
+</div>
+
+<!-- ========= NAVBAR ========= -->
+<nav id="navbar">
+  <div class="nav-logo">M♥M</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#album">Albums</a></li>
+    <li><a href="#letter">Letter</a></li>
+    <li><a href="#cake">Celebrate</a></li>
+    <li><a href="#memories">Memories</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">♪ Play Music</button>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- ========= HERO ========= -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-flowers" id="heroFlowers"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">✦ Mother's Day Special ✦</div>
+    <h1 class="hero-title">
+      To the Woman<br>Who Knows  <span>Everything</span>
+    </h1>
+    <p class="hero-subtitle">
+   OUR__ALLROUNDER__MUMMAAA
+    </p>
+
+    <!-- MADE WITH LOVE + PHOTO -->
+    <div class="hero-made-with-love">
+      <!-- ↓↓↓ ADD YOUR PHOTO HERE — replace the src with your image path or URL ↓↓↓ -->
+      <div class="hero-photo-circle" id="heroPhoto">
+        <span class="placeholder-icon">🤍</span>
+        <!-- Uncomment and add your photo:
+        <img src="YOUR_PHOTO_URL_HERE" alt="Made with love" />
+        -->
+      </div>
+      <div class="made-with-love-text">
+        Made with love<br>
+        <strong>just for you, Mom 💗</strong>
+      </div>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="#letter" class="btn-primary">💌 Read My Letter</a>
+      <a href="#album" class="btn-outline">📸 View Memories</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-visual">🌸</div>
+  </div>
+</section>
+
+<!-- ========= STATS ========= -->
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-number">∞</div>
+    <div class="stat-label">Love for You</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">25+</div>
+    <div class="stat-label">Beautiful Memories</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">365</div>
+    <div class="stat-label">Days I'm Grateful</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">1</div>
+    <div class="stat-label">Amazing Mom</div>
+  </div>
+</div>
+
+<!-- ========= PHOTO ALBUM (Netflix Row) ========= -->
+<section id="album" class="section">
+  <div class="section-header">
+    <div class="section-title">Our <span class="accent">Photo Album</span></div>
+    <div class="section-divider"></div>
+    <div class="section-subtitle">Scroll through our precious memories together ✨</div>
+  </div>
+
+  <div class="album-row-wrap">
+    <button class="album-scroll-btn left" onclick="scrollRow('albumRow', -600)">‹</button>
+    <div class="album-row" id="albumRow"></div>
+    <button class="album-scroll-btn right" onclick="scrollRow('albumRow', 600)">›</button>
+  </div>
+</section>
+
+<!-- ========= HANDWRITTEN LETTER ========= -->
+<section id="letter">
+  <div class="letter-inner">
+    <div class="section-header">
+      <div class="section-title">A Letter <span class="accent">From My Heart</span></div>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="letter-paper">
+      <div class="letter-stamp">💌</div>
+
+      <div class="letter-lines">
+        <!-- CSS lines for paper effect -->
+        <div class="letter-line"></div><div class="letter-line"></div>
+        <div class="letter-line"></div><div class="letter-line"></div>
+        <div class="letter-line"></div><div class="letter-line"></div>
+        <div class="letter-line"></div><div class="letter-line"></div>
+        <div class="letter-line"></div><div class="letter-line"></div>
+      </div>
+
+      <div class="letter-date">May 11, 2025</div>
+
+      <div class="letter-body">
+        <p>Dearest Mom,</p>
+        <br>
+        <p>
+          Hapyyy motherss dayy mummaaaa sorryy bhot preshan krne k liye pr aage bhi krte rhngee uske liye bhi sorryy koshsih krungi km kru pr vo ho ni pataa you rr bestttt
+          <span class="highlight">aapkoo sbkuchh aataaa hh u r allrounderrr itni saari cheeze kisi ko kese asskti hh vo aap hi ho </span>i promiseeee m bhot saraa padhungiii aur bhot ache markss laungi aur gate cear krungi yug bhi krega hmm dono krengee fir hm sb world tour ghumengee aur mje bhi krengee 
+        </p>
+        <br>
+        <p>
+        i will listen to u alsoo yug aur m donoo pkaaa try krengeee pkaa ss aur love u sooo muchhhhh aur y yug ki trf s  <span class="highlight">without a second thought</span>.
+        </p>
+        <br>
+        <p>
+        nmeste mumma ji aap kese ho aapki bhot yaad aarhi h aur happy mothers day ap hmeshsa hmari pyaari mumma rhogee " is isne likha hhh not mee  <span class="highlight">my Mom</span>.
+        </p>
+        <br>
+        <p>
+          happyyy mothersss dayyyyy 
+          <span class="highlight">:))</span>
+        </p>
+      </div>
+
+      <div class="letter-sign">
+        With love, always 💗<br>
+        <span style="font-size:20px; color: var(--text2);">Your children</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CAKE & CANDLES ========= -->
+<section id="cake" class="section" style="text-align:center; max-width:100%; padding:80px 48px;">
+  <div class="section-header" style="text-align:center;">
+    <div class="section-title" style="text-align:center;">Make a <span class="accent">Wish, Mom!</span></div>
+    <div class="section-divider" style="margin: 12px auto;"></div>
+    <div class="section-subtitle">Click a candle to blow it out, or blow them all at once 🕯️</div>
+  </div>
+
+  <div class="cake-svg-wrap">
+    <!-- Candles -->
+    <div class="candles-row" id="candlesRow"></div>
+
+    <!-- Cake Body -->
+    <div class="cake-body">
+      <div class="cake-tier cake-tier-top">
+        <div class="cake-frosting" id="frost1"></div>
+        <div class="cake-msg">Happy Mother's Day!</div>
+        <div class="cake-decoration">
+          <div class="cake-dot"></div><div class="cake-dot"></div>
+          <div class="cake-dot"></div><div class="cake-dot"></div>
+          <div class="cake-dot"></div>
+        </div>
+      </div>
+      <div class="cake-tier cake-tier-mid">
+        <div class="cake-frosting" id="frost2"></div>
+        <div class="cake-decoration">
+          <div class="cake-dot"></div><div class="cake-dot"></div>
+          <div class="cake-dot"></div><div class="cake-dot"></div>
+          <div class="cake-dot"></div><div class="cake-dot"></div>
+          <div class="cake-dot"></div>
+        </div>
+      </div>
+      <div class="cake-tier cake-tier-bot">
+        <div class="cake-frosting" id="frost3"></div>
+        <div class="cake-decoration">
+          <div class="cake-dot"></div><div class="cake-dot"></div>
+          <div class="cake-dot"></div><div class="cake-dot"></div>
+          <div class="cake-dot"></div><div class="cake-dot"></div>
+          <div class="cake-dot"></div><div class="cake-dot"></div>
+          <div class="cake-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cake-plate"></div>
+  </div>
+
+  <div>
+    <button class="blow-btn" onclick="blowAllCandles()">💨 Blow All Candles!</button>
+    <button class="blow-btn" onclick="relightCandles()" style="background: linear-gradient(135deg,#f5a623,#f0c040); margin-left:12px; box-shadow:0 8px 25px rgba(245,166,35,0.4)">🔥 Relight</button>
+  </div>
+
+  <div class="wish-text" id="wishText"></div>
+</section>
+
+<!-- ========= MEMORIES GRID ========= -->
+<section id="memories" style="background: var(--bg2); padding: 60px 0;">
+  <div class="section" style="max-width:1400px;">
+    <div class="section-header">
+      <div class="section-title">All Our <span class="accent">Memories</span></div>
+      <div class="section-divider"></div>
+      <div class="section-subtitle">Every photo tells a story of love 💝</div>
+    </div>
+    <div class="memories-grid" id="memoriesGrid"></div>
+  </div>
+</section>
+
+<!-- ========= LIGHTBOX ========= -->
+<div id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="Memory">
+</div>
+
+<!-- ========= FOOTER ========= -->
+<footer>
+  <div class="footer-logo">M♥M</div>
+  <div class="footer-text">Made with every ounce of love, just for you 💗</div>
+  <div class="footer-text" style="font-size:18px;">Happy Mother's Day!</div>
+  <div>🌸 🌺 🌷 🌼 🌸</div>
+  <p>This special page was made just for you. Thank you for being my everything.</p>
+</footer>
+
+<!-- ========= AUDIO ========= -->
+<!--
+  🎵 MUSIC SETUP:
+  To add background music, add an audio file to this folder and
+  update the src below, OR use a royalty-free music URL.
+  Example sources:
+    - Upload an MP3 and use: src="your-music.mp3"
+    - Free music URL example (replace with your own):
+      src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+-->
+<audio id="bgMusic" loop>
+  <!-- 
+    ↓↓↓ REPLACE WITH YOUR MUSIC FILE OR URL ↓↓↓
+    <source src="YOUR_MUSIC_FILE.mp3" type="audio/mpeg">
+    OR use a URL:
+    <source src="https://example.com/your-music.mp3" type="audio/mpeg">
+    
+    Default fallback — a gentle background tone via Web Audio API is used if no src is set.
+  -->
+</audio>
+
+<script>
+// ===================================================
+//  CONFIGURATION — ADD YOUR 25 PHOTOS HERE
+// ===================================================
+/*
+  HOW TO ADD YOUR PHOTOS:
+  Replace the entries below with your actual image paths or URLs.
+  Format: { src: "URL_OR_PATH", label: "Caption for this photo" }
+  
+  You can use:
+  - Local file paths:  src: "photo1.jpg"
+  - Online URLs:       src: "https://your-site.com/photo1.jpg"
+  - Google Drive links (direct share link)
+  
+  All 25 slots are ready — just fill in the src values!
+*/
+
+const PHOTOS = [
+  { src: "images/mom1.jpeg", label: "Memory 1 💗" },
+  { src: "images/mom2.jpeg", label: "Memory 2 🌸" },
+  { src: "images/mom3.jpeg", label: "Memory 3 🌺" },
+  { src: "images/mom4.jpeg", label: "Memory 4 💕" },
+  { src: "images/mom5.jpeg", label: "Memory 5 🌷" },
+  { src: "images/mom6.jpeg", label: "Memory 6 ✨" },
+  { src: "images/mom7.jpeg", label: "Memory 7 💝" },
+  { src: "images/mom8.jpeg", label: "Memory 8 🌼" },
+  { src: "images/mom9.jpeg", label: "Memory 9 💗" },
+  { src: "images/mom10.jpeg", label: "Memory 10 🌸" },
+  { src: "images/mom11.jpeg", label: "Memory 11 🌺" },
+  { src: "images/mom12.jpeg", label: "Memory 12 💕" },
+  { src: "images/mom13.jpeg", label: "Memory 13 🌷" },
+  { src: "images/mom14.jpeg", label: "Memory 14 ✨" },
+  { src: "images/mom15.jpeg", label: "Memory 15 💝" },
+  { src: "images/mom16.jpeg", label: "Memory 16 🌼" },
+  { src: "images/mom17.jpeg", label: "Memory 17 💗" },
+  { src: "images/mom18.jpeg", label: "Memory 18 🌸" },
+  { src: "images/mom19.jpeg", label: "Memory 19 🌺" },
+  { src: "images/mom20.jpeg", label: "Memory 20 💕" },
+  { src: "images/mom21.jpeg", label: "Memory 21 🌷" },
+  { src: "images/mom22.jpeg", label: "Memory 22 ✨" },
+  { src: "images/mom23.jpeg", label: "Memory 23 💝" },
+  { src: "images/mom24.jpeg", label: "Memory 24 🌼" },
+  { src: "images/mom25.jpeg", label: "Memory 25 💗" },
+];
+
+// ===================================================
+//  HERO PHOTO — ADD YOUR SIDE PHOTO HERE
+// ===================================================
+/*
+  To add the photo next to "Made with love":
+  Set HERO_PHOTO_SRC to your image URL or file path.
+  Example: const HERO_PHOTO_SRC = "your-photo.jpg";
+  Or:      const HERO_PHOTO_SRC = "https://your-site.com/photo.jpg";
+*/
+const HERO_PHOTO_SRC = ""; // ← ADD YOUR PHOTO URL/PATH HERE
+
+// ===================================================
+//  MUSIC URL — ADD YOUR MUSIC HERE
+// ===================================================
+/*
+  Set this to your MP3 file URL or path.
+  Example: const MUSIC_SRC = "mothers-day-song.mp3";
+  Or:      const MUSIC_SRC = "https://example.com/song.mp3";
+  
+  Free Mother's Day music sources:
+  - pixabay.com/music (search "piano soft")
+  - freemusicarchive.org
+*/
+const MUSIC_SRC = "your-music.mp3";
+// ===================================================
+//  CANDLE COLORS
+// ===================================================
+const CANDLE_COLORS = [
+  ['#ff6b9d','#e91e8c'],['#ff9a56','#ff6b00'],['#ffee56','#ffc107'],
+  ['#56d4ff','#2196f3'],['#a78bfa','#7c3aed'],['#34d399','#059669'],
+  ['#fb7185','#e11d48'],['#fbbf24','#d97706'],
+];
+
+// ===================================================
+//  BUILD HERO PHOTO
+// ===================================================
+function buildHeroPhoto() {
+  const el = document.getElementById('heroPhoto');
+  if (HERO_PHOTO_SRC) {
+    el.innerHTML = `<img src="${HERO_PHOTO_SRC}" alt="Made with love" onerror="this.style.display='none'">`;
+  }
+}
+
+// ===================================================
+//  BUILD PHOTO ALBUM ROW
+// ===================================================
+function buildAlbumRow() {
+  const row = document.getElementById('albumRow');
+  PHOTOS.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'photo-card';
+    card.onclick = () => openLightbox(p.src, i);
+
+    if (p.src) {
+      card.innerHTML = `
+        <img src="${p.src}" alt="${p.label}" loading="lazy" onerror="this.parentElement.innerHTML=getPlaceholderHTML(${i+1},'${p.label}')">
+        <div class="photo-card-overlay"><div class="photo-card-label">${p.label}</div></div>
+      `;
+    } else {
+      card.innerHTML = getPlaceholderHTML(i+1, p.label);
+    }
+    row.appendChild(card);
+  });
+}
+
+function getPlaceholderHTML(num, label) {
+  return `<div class="photo-placeholder">
+    <div class="ph-icon">🖼️</div>
+    <div class="ph-num">PHOTO ${num}</div>
+    <div style="font-size:12px;margin-top:4px;opacity:0.7">${label}</div>
+    <div style="font-size:10px;margin-top:6px;opacity:0.4">Add image src in code</div>
+  </div>`;
+}
+
+// ===================================================
+//  BUILD MEMORIES GRID
+// ===================================================
+function buildMemoriesGrid() {
+  const grid = document.getElementById('memoriesGrid');
+  PHOTOS.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'memory-card';
+    card.onclick = () => openLightbox(p.src, i);
+
+    if (p.src) {
+      card.innerHTML = `<img src="${p.src}" alt="${p.label}" loading="lazy">`;
+    } else {
+      card.innerHTML = `<div class="photo-placeholder" style="aspect-ratio:4/3">
+        <div class="ph-icon">📷</div>
+        <div class="ph-num">${i+1}</div>
+        <div style="font-size:11px;opacity:0.6">${p.label}</div>
+      </div>`;
+    }
+    grid.appendChild(card);
+  });
+}
+
+// ===================================================
+//  LIGHTBOX
+// ===================================================
+function openLightbox(src, idx) {
+  if (!src) return;
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===================================================
+//  ALBUM ROW SCROLL
+// ===================================================
+function scrollRow(id, amount) {
+  document.getElementById(id).scrollBy({ left: amount, behavior: 'smooth' });
+}
+
+// ===================================================
+//  CANDLES
+// ===================================================
+let blownCount = 0;
+const CANDLE_COUNT = 8;
+
+function buildCandles() {
+  const row = document.getElementById('candlesRow');
+  row.innerHTML = '';
+  blownCount = 0;
+
+  for (let i = 0; i < CANDLE_COUNT; i++) {
+    const [c1, c2] = CANDLE_COLORS[i % CANDLE_COLORS.length];
+    const wrap = document.createElement('div');
+    wrap.className = 'candle-wrap';
+    wrap.id = `candle-${i}`;
+    wrap.onclick = () => blowCandle(i);
+    wrap.innerHTML = `
+      <div class="candle-flame" id="flame-${i}">
+        <div class="flame-inner"></div>
+      </div>
+      <div class="candle-body" style="background:linear-gradient(to right,${c1},${c2})">
+        <div class="candle-drip" style="background:${c1}"></div>
+      </div>
+    `;
+    row.appendChild(wrap);
+  }
+  buildFrosting();
+}
+
+function buildFrosting() {
+  ['frost1','frost2','frost3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = '';
+    const count = id === 'frost1' ? 11 : id === 'frost2' ? 14 : 17;
+    for (let i = 0; i < count; i++) {
+      const d = document.createElement('div');
+      d.className = 'frost-drip';
+      el.appendChild(d);
+    }
+  });
+}
+
+function blowCandle(i) {
+  const flame = document.getElementById(`flame-${i}`);
+  if (flame && !flame.classList.contains('blown')) {
+    flame.classList.add('blown');
+    blownCount++;
+    if (blownCount === CANDLE_COUNT) allCandlesBlown();
+  }
+}
+
+function blowAllCandles() {
+  for (let i = 0; i < CANDLE_COUNT; i++) blowCandle(i);
+}
+
+function relightCandles() {
+  buildCandles();
+  document.getElementById('wishText').textContent = '';
+}
+
+function allCandlesBlown() {
+  const wishes = [
+    "✨ May all your wishes come true, Mom! ✨",
+    "💗 Your love lights up our world every day! 💗",
+    "🌸 Happy Mother's Day! You're our greatest blessing! 🌸",
+    "🎉 We love you to the moon and back, Mom! 🎉",
+  ];
+  document.getElementById('wishText').textContent = wishes[Math.floor(Math.random() * wishes.length)];
+  launchConfetti();
+}
+
+// ===================================================
+//  CONFETTI
+// ===================================================
+function launchConfetti() {
+  const colors = ['#ff6b9d','#ffd700','#ff4d7e','#a78bfa','#34d399','#fbbf24','#f87171'];
+  for (let i = 0; i < 80; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.cssText = `
+        left: ${Math.random() * 100}vw;
+        top: -20px;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        width: ${6 + Math.random() * 10}px;
+        height: ${6 + Math.random() * 10}px;
+        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+        animation-delay: ${Math.random() * 0.5}s;
+        animation-duration: ${2 + Math.random() * 2}s;
+      `;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }, i * 30);
+  }
+}
+
+// ===================================================
+//  FLOATING FLOWERS in HERO
+// ===================================================
+function buildFloatingFlowers() {
+  const flowers = ['🌸','🌺','🌷','🌼','💐','🌹','💮','🏵️','🌻'];
+  const container = document.getElementById('heroFlowers');
+  for (let i = 0; i < 20; i++) {
+    const f = document.createElement('div');
+    f.className = 'flower';
+    f.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+    f.style.left = `${Math.random() * 100}%`;
+    f.style.animationDuration = `${8 + Math.random() * 12}s`;
+    f.style.animationDelay = `${Math.random() * 10}s`;
+    f.style.fontSize = `${20 + Math.random() * 40}px`;
+    container.appendChild(f);
+  }
+}
+
+// ===================================================
+//  THEME TOGGLE
+// ===================================================
+let isDark = true;
+function toggleTheme() {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? '' : 'light');
+  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+}
+
+// ===================================================
+//  MUSIC
+// ===================================================
+let musicPlaying = false;
+let audioCtx = null;
+let oscillators = [];
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  const audio = document.getElementById('bgMusic');
+
+  if (MUSIC_SRC) {
+    // Use the provided audio file
+    if (!audio.src || audio.src !== window.location.origin + '/' + MUSIC_SRC) {
+      audio.src = MUSIC_SRC;
+    }
+    if (musicPlaying) {
+      audio.pause();
+      btn.textContent = '♪ Play Music';
+      musicPlaying = false;
+    } else {
+      audio.play().catch(() => {});
+      btn.textContent = '♫ Pause Music';
+      musicPlaying = true;
+    }
+  } else {
+    // Fallback: Web Audio API gentle ambient tone
+    if (musicPlaying) {
+      stopAmbient();
+      btn.textContent = '♪ Play Music';
+      musicPlaying = false;
+    } else {
+      startAmbient();
+      btn.textContent = '♫ Pause Music';
+      musicPlaying = true;
+    }
+  }
+}
+
+function startAmbient() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const notes = [261.63, 329.63, 392.00, 523.25, 659.25]; // C major
+  oscillators = [];
+  notes.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.value = 0;
+    osc.start();
+    gain.gain.setTargetAtTime(0.03 / (i + 1), audioCtx.currentTime, 0.5);
+    oscillators.push({ osc, gain });
+  });
+
+  // Gentle melody arpeggio
+  let step = 0;
+  const melody = [0,1,2,3,4,3,2,1];
+  const intervalId = setInterval(() => {
+    if (!musicPlaying) { clearInterval(intervalId); return; }
+    const note = melody[step % melody.length];
+    const { osc, gain } = oscillators[note] || {};
+    if (gain) {
+      gain.gain.cancelScheduledValues(audioCtx.currentTime);
+      gain.gain.setTargetAtTime(0.06, audioCtx.currentTime, 0.1);
+      gain.gain.setTargetAtTime(0.02, audioCtx.currentTime + 0.3, 0.2);
+    }
+    step++;
+  }, 600);
+  oscillators._intervalId = intervalId;
+}
+
+function stopAmbient() {
+  if (oscillators._intervalId) clearInterval(oscillators._intervalId);
+  oscillators.forEach(({ osc, gain }) => {
+    gain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.3);
+    setTimeout(() => { try { osc.stop(); } catch(e){} }, 1000);
+  });
+  oscillators = [];
+}
+
+// ===================================================
+//  NAVBAR SCROLL EFFECT
+// ===================================================
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ===================================================
+//  INTRO ANIMATION & INIT
+// ===================================================
+window.addEventListener('load', () => {
+  buildHeroPhoto();
+  buildAlbumRow();
+  buildMemoriesGrid();
+  buildFloatingFlowers();
+  buildCandles();
+
+  // Dismiss intro after animation
+  setTimeout(() => {
+    const intro = document.getElementById('intro-screen');
+    intro.classList.add('fade-out');
+    setTimeout(() => { intro.style.display = 'none'; }, 1000);
+  }, 3200);
+
+  // Floating hearts on scroll
+  let lastHeart = 0;
+  window.addEventListener('scroll', () => {
+    const now = Date.now();
+    if (now - lastHeart > 3000) {
+      lastHeart = now;
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = ['💗','💕','💝','💖','🌸'][Math.floor(Math.random()*5)];
+      h.style.cssText = `position:fixed;bottom:24px;right:${24+Math.random()*40}px;z-index:50;font-size:${20+Math.random()*16}px;animation:floatHeart 2.5s ease-out forwards`;
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 2600);
+    }
+  });
+});
+</script>
+</body>
+</html>
